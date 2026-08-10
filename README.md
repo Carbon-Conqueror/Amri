@@ -4,18 +4,26 @@ The website for Amrix Forde — a humanitarian organization operating under the
 philosophy "Humanity Through Actions. Serve Others."
 
 Built as a plain static site: HTML, CSS, and vanilla JavaScript. No build
-step, no framework, no dependencies — open `index.html` directly or serve
-the folder with any static file server.
+step, no framework, no dependencies — open `docs/index.html` directly or
+serve the `docs/` folder with any static file server.
+
+All site files live under `docs/` because this repository's GitHub Pages
+source is configured to build from that folder on this branch (Settings →
+Pages → Source). Everything else in this section assumes `docs/` as the
+working directory.
 
 ## Running locally
 
 ```bash
+cd docs
 python3 -m http.server 8080
 ```
 
 Then open [http://localhost:8080](http://localhost:8080).
 
 ## Project structure
+
+All paths below are relative to `docs/`.
 
 - `*.html` — one file per page (`index.html`, `about.html`, `our-work.html`,
   `orphan-care.html`, `medical-aid.html`, `impact.html`, `stories.html`,
@@ -27,11 +35,13 @@ Then open [http://localhost:8080](http://localhost:8080).
   color/type/spacing tokens, then components (header, nav, buttons, cards,
   forms, accordion, donation selector, etc).
 - `js/main.js` — all interactivity: sticky header, mobile nav drawer,
-  accordion, story/gallery filters, donation amount selector, form
-  validation, and reveal-on-scroll. No dependencies.
+  accordion, story/gallery filters, donation amount selector, and form
+  validation. No dependencies.
 - `assets/favicon.svg` — the site's icon/logomark.
 - `sitemap.xml`, `robots.txt` — static SEO files (update the domain in both
   if deploying somewhere other than amrixforde.org).
+- `.nojekyll` — tells GitHub Pages to serve these files as-is instead of
+  running them through Jekyll.
 
 ## Forms: no backend
 
