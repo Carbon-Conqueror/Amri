@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://amrixforde.org/volunteer.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5B21B6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,9 +28,9 @@
 <header class="site-header" id="siteHeader">
   <div class="container site-header__inner">
     <a href="index.html" class="logo" aria-label="Amrix Forde — Home">
-      <svg class="logo__mark" viewBox="0 0 34 34" aria-hidden="true">
-        <rect x="1" y="1" width="32" height="32" fill="none" stroke="#101820" stroke-width="1.2"/>
-        <path d="M17 8 L24 26 H20.5 L17 16.5 L13.5 26 H10 Z" fill="#101820"/>
+      <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="#5B21B6"/>
+        <path d="M20 10 L28 30 H23.5 L20 20.5 L16.5 30 H12 Z" fill="#FFFFFF"/>
       </svg>
       <span class="logo__word">Amrix Forde</span>
     </a>
@@ -131,21 +132,21 @@
           <div class="form-row form-row--2">
             <div class="field">
               <label for="fullName">Full Name <span class="required">*</span></label>
-              <input type="text" id="fullName" name="fullName" required autocomplete="name">
+              <input type="text" id="fullName" name="fullName" required autocomplete="name" maxlength="100">
             </div>
             <div class="field">
               <label for="email">Email <span class="required">*</span></label>
-              <input type="email" id="email" name="email" required autocomplete="email">
+              <input type="email" id="email" name="email" required autocomplete="email" maxlength="150">
             </div>
           </div>
           <div class="form-row form-row--2">
             <div class="field">
               <label for="phone">Phone</label>
-              <input type="tel" id="phone" name="phone" autocomplete="tel">
+              <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="20" inputmode="tel">
             </div>
             <div class="field">
               <label for="city">City <span class="required">*</span></label>
-              <input type="text" id="city" name="city" required autocomplete="address-level2">
+              <input type="text" id="city" name="city" required autocomplete="address-level2" maxlength="100">
             </div>
           </div>
           <div class="field">
@@ -161,17 +162,17 @@
           </div>
           <div class="field">
             <label for="skills">Skills</label>
-            <input type="text" id="skills" name="skills">
+            <input type="text" id="skills" name="skills" maxlength="200">
             <p class="hint">Relevant skills, certifications, or professional background.</p>
           </div>
           <div class="field">
             <label for="availability">Availability</label>
-            <input type="text" id="availability" name="availability">
+            <input type="text" id="availability" name="availability" maxlength="200">
             <p class="hint">Days, hours, or general availability per week.</p>
           </div>
           <div class="field">
             <label for="motivation">Why do you want to volunteer with Amrix Forde? <span class="required">*</span></label>
-            <textarea id="motivation" name="motivation" required></textarea>
+            <textarea id="motivation" name="motivation" required maxlength="2000"></textarea>
           </div>
 
           <p class="form-note">By submitting this form, your email application will open with a message addressed to Amrix Forde. We do not share your information with third parties. See our <a href="transparency.html#privacy" class="link-underline">privacy notice</a>.</p>
@@ -193,18 +194,14 @@
   <div class="container site-footer__top">
     <div>
       <a href="index.html" class="logo logo--inverse" aria-label="Amrix Forde — Home">
-        <svg class="logo__mark" viewBox="0 0 34 34" aria-hidden="true">
-          <rect x="1" y="1" width="32" height="32" fill="none" stroke="#FAF9F6" stroke-width="1.2"/>
-          <path d="M17 8 L24 26 H20.5 L17 16.5 L13.5 26 H10 Z" fill="#FAF9F6"/>
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#5B21B6"/>
+          <path d="M20 10 L28 30 H23.5 L20 20.5 L16.5 30 H12 Z" fill="#FFFFFF"/>
         </svg>
         <span class="logo__word">Amrix Forde</span>
       </a>
       <p class="mt-3">Humanity Through Actions. Serve Others.</p>
       <p class="mt-2">Amrix Forde exists to turn compassion into responsible humanitarian action.</p>
-      <div class="site-footer__social">
-        <a href="https://instagram.com/amrixforde" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://linkedin.com/company/amrixforde" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
     </div>
     <div class="footer-col">
       <h3>Organization</h3>
@@ -236,8 +233,14 @@
     </div>
   </div>
   <div class="container site-footer__bottom">
-    <p>&copy; <span data-year></span> Amrix Forde. All rights reserved.</p>
-    <p><a href="mailto:contact@amrixforde.org" class="link-underline">contact@amrixforde.org</a></p>
+    <div class="site-footer__bottom-row">
+      <p>&copy; <span data-year></span> Amrix Forde. All rights reserved.</p>
+      <p><a href="mailto:contact@amrixforde.org" class="link-underline">contact@amrixforde.org</a></p>
+    </div>
+    <div class="site-footer__social">
+      <a href="https://instagram.com/amrixforde" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://linkedin.com/company/amrixforde" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
   </div>
 </footer>
 

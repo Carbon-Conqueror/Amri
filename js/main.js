@@ -12,7 +12,6 @@
     initMailtoForm('volunteer-form', buildVolunteerMail);
     initMailtoForm('contact-form', buildContactMail);
     initFooterYear();
-    initReveal();
   });
 
   /* ---------------- Sticky header ---------------- */
@@ -130,6 +129,7 @@
     var customInput = box.querySelector('#customAmount');
     var programOptions = box.querySelectorAll('.program-option');
     var form = box.querySelector('form');
+    var formWrapper = form ? form.closest('.donate-box') : null;
     var successPanel = document.getElementById('donationSuccess');
 
     var preActive = box.querySelector('.amount-btn.is-active');
@@ -185,7 +185,7 @@
         if (amountEl) amountEl.textContent = '₹' + Number(amount).toLocaleString('en-IN');
         if (programEl) programEl.textContent = programLabel.toLowerCase();
 
-        form.hidden = true;
+        if (formWrapper) formWrapper.hidden = true;
         if (successPanel) successPanel.hidden = false;
       });
     }
@@ -214,6 +214,12 @@
           valid = false;
         }
       });
+
+      var phoneField = form.querySelector('input[type="tel"]');
+      if (phoneField && phoneField.value.trim() && !/^[0-9+\-\s().]{7,20}$/.test(phoneField.value.trim())) {
+        setFieldError(phoneField, 'Enter a valid phone number.');
+        valid = false;
+      }
 
       if (!valid) {
         var firstError = form.querySelector('.has-error input, .has-error textarea, .has-error select');
@@ -295,32 +301,4 @@
     });
   }
 
-  /* ---------------- Reveal on scroll ---------------- */
-  function initReveal() {
-    var items = document.querySelectorAll('.reveal');
-    if (!items.length) return;
-
-    if (!('IntersectionObserver' in window)) {
-      items.forEach(function (item) {
-        item.classList.add('is-visible');
-      });
-      return;
-    }
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    items.forEach(function (item) {
-      observer.observe(item);
-    });
-  }
 })();
